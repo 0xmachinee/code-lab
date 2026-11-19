@@ -11,7 +11,138 @@ Where does JavaScript run?
 Two places,
 1. In the browser (Chrome, Firefox) to make web pages interactive.
 
-2. In Node.js, a program that lets JavaScript run directly in your terminal, with no browser. We'll use this for Week 1.
+2. In Node.js, a program that lets JavaScript run directly in your terminal, with no browser.
+
+One thing to remember: browser-only things like document and alert don’t exist in Node. If you try them in the terminal, you’ll get an error. That’s normal, because they belong to web pages.
+
+How does JavaScript run your code?
+Top to bottom, one line at a time, like reading a recipe.
+
+console.log("Step 1");
+console.log("Step 2");
+console.log("Step 3");
 
 
-Variables:
+console.log("Hello, JavaScript!);
+
+Piece: console
+Meaning: A built-in object that represents the output screen (the terminal or the browser console.)
+
+Piece: .
+Meaning: "Look inside the console for something"
+
+Piece: log 
+Meaning: An action that prints a value
+
+Piece: ()
+Meaning: The parentheses hold what you want to print
+
+Piece: "Hello, JavaScript!"
+Meaning: The text to print. The quotes mark it as text.
+
+== console.log() is the tool you'll use most. It's how you ask your program. "What's in there right now?"
+
+Text needs quotes: 
+
+console.log("Hello");   // prints: Hello
+console.log(Hello);     // ERROR: JS thinks Hello is a name, not text
+console.log(42);        // prints: 42 (numbers do not need quotes)
+console.log(2 + 3);     // prints: 5 (JS does the maths first)
+console.log("2 + 3");   // prints: 2 + 3 (it's just text now)
+
+Also, you can print several things in one go, separated by commas:
+
+console.log("My age is", 21);   
+
+Prints: My age is 21
+
+Comments: notes for humans.
+A comment is a text JavaScript ignores. Ypu write it to explain your code to yourself and others. 
+
+// This is a single-line comment
+
+console.log("Hi");   // you can also put one at the end of a line
+
+/*
+  This is a multi-line comment.
+  Everything between the markers is ignored.
+*/
+
+
+Comments are also useful for temporarily switching a line off while testing.In VS Code, press Ctrl + / to comment or uncomment the current line.
+
+
+Small rules to know:
+- Case matters. console.log works, but Console.log and console.Log don't.
+- Quotes must match. "Hello" and 'Hello' both work, but "Hello' is broken.
+- Brackets must be closed. Every ( needs a ).
+- Semicolons at the end of lines are recommended.JavaScript can often guess where lines end, but being consistent avoids rare surprises.
+- Spaces and blank lines are mostly ignored. Use them to code readable.
+
+Reading errors:
+Errors are not failures.They tell you exactly what went wrong.
+
+
+Variables: 
+A. The problem variables solve.
+Without variables, you'd type the same value again and again:
+
+    console.log("Hello, Ada");
+    console.log("Welcome, Ada");
+    console.log("Goodbye, Ada");
+
+if the name changed to Bola, you'd edit three lines. With a variable, you store the name once:
+
+    const name = "Ada";
+    console.log("Hello, " + name);
+    console.log("Welcome, " + name);
+    console.log("Goodbye, " + name);
+
+change one line and everything updates.
+
+-  A variable is a labelled box in the computer's memory. You choose the label, put a value inside, and use the label whenever you need the value.
+
+Creating a variable is called declaring. Putting a value into it is assigning. Doing both together is called initializing.
+
+When declaring a variable in JavaScript, we use 3 keywords:
+1. const: a box that is sealed after you fill it. You must give it a value immediately, and you can never point it at a different value. Use this by default.
+
+    const country = "Nigeria";
+    console.log(country);       // Nigeria
+    country = "Ghana";          // TypeError: Assignment to constant variable.
+
+2. let: a box you can refill. Use it when a value will change, such as counters, totals and loop variables.
+
+    let score = 0;
+    console.log(score);   // 0
+    score = 10;           // reassigning: NO keyword this time
+    console.log(score);   // 10
+
+3. var: the old way (avoid it). var was the only option before 2015. It behaves in surprising ways, which is why let and const were created.
+
+Why var is avoided: scope.
+Scope means where a variable can be seen.let and const stay inside the {} block where you made them. var leaks out.
+
+    if (true) {
+  var a = 1;
+  let b = 2;
+}
+console.log(a);   // 1  (var leaked out of the block)
+console.log(b);   // ReferenceError: b is not defined
+
+Leaking variables cause bugs that are hard to find. especially in large programs.
+
+var also lets you accidentally redeclare a name: 
+
+Decision rule:
+1. Start every variable with const.
+2. If you later need to change it's value, switch it to let.
+3. Never use var.
+
+NB: The keyword is only for the birth of a variable. After that, you refer to it by name alone.
+
+Reading from variables: 
+You can use a variable's value inside calculations or on its own right hand side:
+
+
+
