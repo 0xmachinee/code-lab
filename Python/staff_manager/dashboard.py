@@ -1,4 +1,4 @@
-from app import get_password
+from utils import get_password
 
 
 def staff_dashboard(manager, auth, session):

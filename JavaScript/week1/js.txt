@@ -1,0 +1,17 @@
+Class 1:
+What is JavaScript?
+- A web page uses three languages. Think of a house:
+-- HTML is the walls and rooms (Structure and content).
+-- CSS is the paint and furniture (appearance).
+-- JavaScript is the electricity and plumbing (behavior and logic).
+
+HTML can show a button. Only JavaScript can make that button do something when clicked: check a form, load data, show a message.
+
+Where does JavaScript run?
+Two places,
+1. In the browser (Chrome, Firefox) to make web pages interactive.
+
+2. In Node.js, a program that lets JavaScript run directly in your terminal, with no browser. We'll use this for Week 1.
+
+
+Variables:

@@ -1,4 +1,3 @@
-import getpass
 import json
 import math
 import os
@@ -7,6 +6,7 @@ import stat
 from datetime import UTC, datetime
 
 from auth import AuthManager
+from utils import get_password
 
 
 class StaffManager:
@@ -362,22 +362,6 @@ class StaffManager:
         self.save_data()
         print(f"[+] {field.replace('_', ' ').title()} updated.")
 
-def get_password(prompt="Password: "):
-    """Ask for password with optional reveal and confirm."""
-    while True:
-        pw = getpass.getpass(prompt)
-        if not pw:
-            print("[!] Password cannot be empty.")
-            continue
-        
-        reveal = input("Show password? [N/v]: ").strip().lower()
-        if reveal == "v":
-            print(f"\nYour password: {pw}")
-            
-        confirm = input("Confirm? [Y/n]: ").strip().lower()
-        if confirm == "n":
-            continue
-        return pw
 
 def run_menu(manager, auth, session):
     while True:
