@@ -144,5 +144,48 @@ NB: The keyword is only for the birth of a variable. After that, you refer to it
 Reading from variables: 
 You can use a variable's value inside calculations or on its own right hand side:
 
+    let score = 10;
+    score = score + 5;     // read 10, add 5, store 15
+    console.log(score);    // 15
 
+    let total = score * 2;
+    console.log(total);    // 30
+
+Declaring without a value:
+
+    let city;
+    console.log(city); // undefined
+    city = "Lagos";
+    console.log(city); // Lagos
+
+A let with no value holds undefined (JavaScript's way of saying "nothing has been put in this box yet"). A const must always be given a value immediately:
+
+Naming rules:
+    Must follow (or you get an error):
+        -- Letters, digits, _ and $ only (no spaces or hyphens)
+        -- Cannot start with a digit
+        -- Cannot be a reserved word (let, class, if, function, ...)
+
+Case matters: age, Age and AGE are three different variables.
+
+Convention: camelCase. The first word is lowercase and each later word starts with a capital:
+
+    const firstName = "Ada";        // good
+    const isLoggedIn = true;        // good
+    const first_name = "Ada";       // works, but not the JS style
+    const 2ndPlace = "Bola";        // ERROR: starts with a digit
+    const my-name = "Ada";          // ERROR: hyphen is read as minus
+
+Good names describe the value. studentAge beats x, and totalPrice beats tp. you’ll thank yourself in a week.
+
+A variable can hold any kind of value: text, a number, true/false. The variable isn't a type. The value inside has the type.
+
+        const name = "Ada";      // text
+        const age = 21;          // number
+        const isStudent = true;  // true/false
+
+
+DATA TYPES:
+1. What is a data type?
+Every value in JavaScript has a type, which tells JavaScript what kind of thing it is and what you can do with it. You can add two numbers, but adding "pizza" and a boolean makes little sense.
 
