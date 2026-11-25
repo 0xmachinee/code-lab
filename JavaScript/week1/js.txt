@@ -188,4 +188,46 @@ A variable can hold any kind of value: text, a number, true/false. The variable 
 DATA TYPES:
 1. What is a data type?
 Every value in JavaScript has a type, which tells JavaScript what kind of thing it is and what you can do with it. You can add two numbers, but adding "pizza" and a boolean makes little sense.
+-- You can add two numbers 5 + 3.
+-- You can make capitals from text: "machine".toUpperCase().
+-- You can't make capitals from the number 5. 
 
+JavaScript has 8 data types:
+The 8 types in two groups.
+
+Group 1: Primitives (simple, single values)
+
+#   Type            Plain Meaning                   Example:
+
+1.  String          Text                            "Precious"
+2.  Number          Any normal number               42, 3.14
+3.  BigInt          Enormous whole numbers          123n
+4.  Boolean         Yes or no                       true, false
+5.  Undefined       "Nothing was put here yet"      undefined 
+6.  Null            "Intentionally empty"           null 
+7.  Symbol          A one-of-a-kind label           Symbol("id")
+
+Group 2: Object ( a container for many values)
+
+# Type              Plain meaning                   Example
+
+8.  Object          Hold many values together       { name: "Ada }, [1, 2, 3]
+
+The type belongs to the value, not the variable
+Variable is a labelled box. The value inside the box has the type, and the box doesn't care:
+
+        let x = 5;      // a number is inside
+        x = "hello"     // now text is inside (allowed with let)
+
+The tool for checking: typeof
+typeof asks JavaScript, "What kind of value is this?"
+
+        console.log(typeof "Ada");  // "string"
+        console.log(typeof 42);     // "number"
+
+STRING: (text)
+    A string is text: letters, digits, spaces, symbols, emoji. Anything inside quotes is a string, even if it looks like a number.
+
+            const name = "Ada";
+            const phone = "08012345678";        // text, not a number
+            const age = "21";                   // text that looks like a number
