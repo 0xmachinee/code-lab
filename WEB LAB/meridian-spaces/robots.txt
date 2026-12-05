@@ -1,0 +1,6 @@
+# Crawler access rules for Meridian Spaces.
+User-agent: *
+Allow: /
+
+# Replace the provisional origin after choosing the production domain.
+Sitemap: https://meridian-spaces.vercel.app/sitemap.xml

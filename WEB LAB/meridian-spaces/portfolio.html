@@ -1,0 +1,228 @@
+<!-- Portfolio page: browse design studies by room and interior style. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Replace the provisional meridian-spaces.vercel.app origin before launch. -->
+    <title>Interior Design Portfolio | Meridian Spaces</title>
+    <meta name="description" content="Explore interior design studies for Lagos and Abuja homes, with thoughtful layouts, natural materials and considered details.">
+    <meta name="theme-color" content="#f9f7f2">
+    <link rel="canonical" href="https://meridian-spaces.vercel.app/portfolio.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Meridian Spaces">
+    <meta property="og:title" content="Interior Design Portfolio | Meridian Spaces">
+    <meta property="og:description" content="Explore interior design studies for Lagos and Abuja homes, with thoughtful layouts, natural materials and considered details.">
+    <meta property="og:url" content="https://meridian-spaces.vercel.app/portfolio.html">
+    <meta property="og:image" content="https://meridian-spaces.vercel.app/images/portfolio-01.jpg">
+    <meta property="og:image:alt" content="Light-filled bedroom with layered linen and dark-framed windows">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interior Design Portfolio | Meridian Spaces">
+    <meta name="twitter:description" content="Explore interior design studies for Lagos and Abuja homes, with thoughtful layouts, natural materials and considered details.">
+    <meta name="twitter:image" content="https://meridian-spaces.vercel.app/images/portfolio-01.jpg">
+    <meta name="twitter:image:alt" content="Light-filled bedroom with layered linen and dark-framed windows">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="js/script.js" defer></script>
+    <script src="js/page-schema.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="index.html" aria-label="Meridian Spaces home">Meridian <span>Spaces</span></a>
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+                data-menu-toggle
+            >
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+                <span class="menu-toggle-bar"></span>
+            </button>
+            <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="portfolio.html" aria-current="page">Portfolio</a>
+                <a href="blog.html">Journal</a>
+                <a href="contact.html">Contact</a>
+                <a class="btn nav-cta" href="contact.html">Start a project</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="page-intro" aria-labelledby="page-title">
+            <div class="container">
+                <p class="eyebrow">A study in living well</p>
+                <h1 id="page-title">Spaces with room to be yourself.</h1>
+                <p class="page-lead">Explore interior studies shaped by the way people gather, rest and move through a home.</p>
+            </div>
+        </section>
+
+        <section class="portfolio-section section-space" aria-labelledby="portfolio-title">
+            <div class="container">
+                <h2 class="visually-hidden" id="portfolio-title">Interior design studies</h2>
+                <div class="portfolio-filters" role="group" aria-label="Filter design studies">
+                    <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All studies</button>
+                    <button class="filter-button" type="button" data-filter="living" aria-pressed="false">Living rooms</button>
+                    <button class="filter-button" type="button" data-filter="bedrooms" aria-pressed="false">Bedrooms</button>
+                    <button class="filter-button" type="button" data-filter="materials" aria-pressed="false">Material studies</button>
+                </div>
+                <p class="visually-hidden" id="portfolio-filter-status" aria-live="polite">Showing all 9 studies.</p>
+                <div class="portfolio-grid">
+                    <article class="portfolio-card" data-category="bedrooms">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="A quieter morning · Bedroom study" aria-label="View A quieter morning bedroom study">
+                            <picture>
+                                <source srcset="images/portfolio-01.webp" type="image/webp">
+                                <img src="images/portfolio-01.jpg" alt="Bright bedroom with layered white linen, dark window frames and a simple timber bed" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>A quieter morning</h2>
+                            <p>Bedroom · Concept study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="living">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="The everyday lounge · Living room study" aria-label="View The everyday lounge living room study">
+                            <picture>
+                                <source srcset="images/portfolio-02.webp" type="image/webp">
+                                <img src="images/portfolio-02.jpg" alt="Calm living room with a low grey sofa, pale rug and framed artwork" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>The everyday lounge</h2>
+                            <p>Living room · Concept study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="living">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="A softer gathering place · Living room study" aria-label="View A softer gathering place living room study">
+                            <picture>
+                                <source srcset="images/portfolio-03.webp" type="image/webp">
+                                <img src="images/portfolio-03.jpg" alt="Warm living room with a long sofa, timber coffee table and green accents" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>A softer gathering place</h2>
+                            <p>Living room · Concept study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="materials">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="Lines of timber · Material study" aria-label="View Lines of timber material study">
+                            <picture>
+                                <source srcset="images/portfolio-04.webp" type="image/webp">
+                                <img src="images/portfolio-04.jpg" alt="Dining area with a dark table, timber staircase and a screen of vertical wood slats" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>Lines of timber</h2>
+                            <p>Dining &amp; joinery · Material study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="living">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="A place to pause · Living room study" aria-label="View A place to pause living room study">
+                            <picture>
+                                <source srcset="images/portfolio-05.webp" type="image/webp">
+                                <img src="images/portfolio-05.jpg" alt="Quiet sitting room with two armchairs, a small table and framed botanical art" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>A place to pause</h2>
+                            <p>Sitting room · Concept study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="bedrooms">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="Deep rest · Bedroom study" aria-label="View Deep rest bedroom study">
+                            <picture>
+                                <source srcset="images/portfolio-06.webp" type="image/webp">
+                                <img src="images/portfolio-06.jpg" alt="Bedroom with a dark feature wall, white bedding and garden-facing windows" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>Deep rest</h2>
+                            <p>Bedroom · Concept study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="bedrooms">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="Collected mornings · Bedroom study" aria-label="View Collected mornings bedroom study">
+                            <picture>
+                                <source srcset="images/portfolio-07.webp" type="image/webp">
+                                <img src="images/portfolio-07.jpg" alt="Soft neutral bedroom with patterned linen, a timber bed and a reading chair" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>Collected mornings</h2>
+                            <p>Bedroom · Concept study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="materials">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="Stone, water, quiet · Material study" aria-label="View Stone, water, quiet material study">
+                            <picture>
+                                <source srcset="images/portfolio-08.webp" type="image/webp">
+                                <img src="images/portfolio-08.jpg" alt="Minimal bathroom finished in grey stone with a freestanding bath and broad window" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>Stone, water, quiet</h2>
+                            <p>Bathroom · Material study</p>
+                        </div>
+                    </article>
+                    <article class="portfolio-card" data-category="living">
+                        <button class="portfolio-image-button" type="button" data-lightbox-trigger data-lightbox-caption="Made for company · Living room study" aria-label="View Made for company living room study">
+                            <picture>
+                                <source srcset="images/portfolio-09.webp" type="image/webp">
+                                <img src="images/portfolio-09.jpg" alt="Traditional sitting room with a pair of armchairs, patterned rug and warm timber details" width="1200" height="900" loading="lazy">
+                            </picture>
+                        </button>
+                        <div class="portfolio-caption">
+                            <h2>Made for company</h2>
+                            <p>Living room · Concept study</p>
+                        </div>
+                    </article>
+                </div>
+                <dialog class="portfolio-lightbox" id="portfolio-lightbox" aria-label="Portfolio image viewer">
+                    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close image viewer">Close <span aria-hidden="true">&times;</span></button>
+                    <figure>
+                        <figcaption id="lightbox-caption"></figcaption>
+                    </figure>
+                </dialog>
+                <p class="portfolio-note">These are illustrative design studies using editorial photography, not completed Meridian Spaces commissions.</p>
+            </div>
+        </section>
+
+        <section class="contact-cta section-space" aria-labelledby="portfolio-cta-title">
+            <div class="container contact-cta-inner">
+                <div>
+                    <p class="eyebrow">Have a space in mind?</p>
+                    <h2 id="portfolio-cta-title">Let’s imagine what it could become.</h2>
+                </div>
+                <a class="btn btn-light" href="contact.html">Start a conversation</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="logo" href="index.html">Meridian <span>Spaces</span></a>
+                    <p>Better Spaces, Better Living</p>
+                </div>
+                <nav class="footer-nav" aria-label="Footer navigation">
+                    <a href="about.html">About</a>
+                    <a href="services.html">Services</a>
+                    <a href="portfolio.html">Portfolio</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+            <p class="copyright">&copy; 2026 Meridian Spaces. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
