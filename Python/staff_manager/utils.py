@@ -1,5 +1,7 @@
 """Shared helpers used across the staff manager application."""
+
 import getpass
+
 
 def get_password(prompt="Password: "):
     """Ask for password with optional reveal and confirm."""

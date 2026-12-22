@@ -1,4 +1,4 @@
-#Create a class of shape and set name, width, height of the shape with the method to print "I am the first shape method"
+# Create a class of shape and set name, width, height of the shape with the method to print "I am the first shape method"
 class Shape:
     def __init__(self, name, width, height):
         self.name = name

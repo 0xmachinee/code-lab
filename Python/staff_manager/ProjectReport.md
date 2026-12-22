@@ -76,7 +76,7 @@ Each staff member is stored as a dictionary. The application generates the ID au
     "position": "Developer",
     "role": "admin",
     "salary": 75000.0,
-    "joined_date": "2026-10-01"
+    "joined_date": "2026-10-01",
 }
 ```
 

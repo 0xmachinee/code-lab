@@ -9,9 +9,9 @@ def staff_dashboard(manager, auth, session):
         print("2. Edit my Details")
         print("3. Change Password")
         print("4. Logout")
-        
+
         choice = input("Choice: ").strip()
-        
+
         if choice == "1":
             manager.view_own_profile(session.get("staff_code"))
         elif choice == "2":

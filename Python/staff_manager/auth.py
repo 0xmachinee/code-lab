@@ -9,7 +9,7 @@ import bcrypt
 class AuthManager:
     MAX_ATTEMPTS = 3
     LOCKOUT_MINUTES = 15
-    MIN_PASSWORD_LENGTH = 12 
+    MIN_PASSWORD_LENGTH = 12
 
     def __init__(self):
         self.auth_file = "auth.json"
@@ -27,17 +27,19 @@ class AuthManager:
                 if content.strip():
                     self.users = json.loads(content)
                     os.chmod(self.auth_file, stat.S_IRUSR | stat.S_IWUSR)
-                    
+
                 else:
                     print("[!] auth.json is empty, Starting fresh.")
                     self.users = {}
 
             except json.JSONDecodeError:
-                raise RuntimeError("auth.json is corrupted Restore a backup or fix it manually. Refusing to start.")
+                raise RuntimeError(
+                    "auth.json is corrupted Restore a backup or fix it manually. Refusing to start."
+                )
         else:
             print("[+] No auth file found. Starting fresh.")
             self.users = {}
-            
+
     def save_auth(self):
         tmp = self.auth_file + ".tmp"
         # cspell:disable-next-line
@@ -71,20 +73,23 @@ class AuthManager:
     @staticmethod
     def _password_is_strong(password):
         if len(password) < AuthManager.MIN_PASSWORD_LENGTH:
-            return False, f"Password must be at least {AuthManager.MIN_PASSWORD_LENGTH} characters."
-        
+            return (
+                False,
+                f"Password must be at least {AuthManager.MIN_PASSWORD_LENGTH} characters.",
+            )
+
         if not any(c.isupper() for c in password):
             return False, "Password must contain at least one uppercase letter."
-        
+
         if not any(c.islower() for c in password):
             return False, "Password must contain at least one lowercase letter."
-        
+
         if not any(c.isdigit() for c in password):
             return False, "Password must contain at least one number."
-        
+
         if not any(c in "!@#$%^&*()_+-=" for c in password):
             return False, "Password must contain at least one special character."
-        
+
         return True, ""
 
     # Account setup
@@ -118,7 +123,9 @@ class AuthManager:
         if not user.get("locked_until"):
             return False
 
-        locked_until = datetime.strptime(user["locked_until"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC)
+        locked_until = datetime.strptime(
+            user["locked_until"], "%Y-%m-%d %H:%M:%S"
+        ).replace(tzinfo=UTC)
         if datetime.now(UTC) >= locked_until:
             user["locked_until"] = None
             user["failed_attempts"] = 0
@@ -130,10 +137,16 @@ class AuthManager:
         user["failed_attempts"] += 1
         remaining = self.MAX_ATTEMPTS - user["failed_attempts"]
         if remaining <= 0:
-            user["locked_until"] = (datetime.now(UTC) + timedelta(minutes=self.LOCKOUT_MINUTES)).strftime("%Y-%m-%d %H:%M:%S")
-            print(f"[!] Too many failed attempts. Account locked for {self.LOCKOUT_MINUTES} minutes.")
+            user["locked_until"] = (
+                datetime.now(UTC) + timedelta(minutes=self.LOCKOUT_MINUTES)
+            ).strftime("%Y-%m-%d %H:%M:%S")
+            print(
+                f"[!] Too many failed attempts. Account locked for {self.LOCKOUT_MINUTES} minutes."
+            )
         else:
-            print(f"[!] Invalid username or password. {remaining} attempt(s) remaining.")
+            print(
+                f"[!] Invalid username or password. {remaining} attempt(s) remaining."
+            )
         self.save_auth()
 
     # Login
@@ -188,26 +201,26 @@ class AuthManager:
         self.save_auth()
         print(f"[+] Password updated for {user['username']}.")
         return True
-    
+
     def create_staff_user(self, staff_code, username, temp_password):
         """Create a login linked to a specific staff record."""
         username = (username or "").strip()
         if not username:
             print("[!] Username cannot be empty.")
             return False
-        
+
         # Reject duplicates BEFORE writing anything
         if username.lower() in self.users:
             print(f"[!] Username '{username}' already exists.")
             return False
-        
+
         # Temporary passwords must meet the same strength requirements as normal passwords.
-        
+
         ok, msg = self._password_is_strong(temp_password)
         if not ok:
             print(f"[!] Temporary password rejected: {msg}")
             return False
-        
+
         self.users[username.lower()] = {
             "username": username,
             "password_hash": self._hash_password(temp_password),
@@ -216,7 +229,7 @@ class AuthManager:
             "failed_attempts": 0,
             "locked_until": None,
             "must_change_password": True,
-            "created_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S")
+            "created_at": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S"),
         }
         self.save_auth()
         print(f"[+] Login created for {staff_code}: username '{username}'.")

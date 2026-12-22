@@ -31,20 +31,25 @@ class StaffManager:
                     if content.strip():  # Check if the file is not empty
                         data = json.loads(content)
                         self.staff = data.get("staff", [])
-                        
+
                         # Recalculate next_id from actual data + stored value (never trust either alone)
                         existing_ids = []
                         for m in self.staff:
                             raw_id = str(m.get("id", ""))
                             if raw_id.startswith("STF"):
-                                num_part = raw_id[3:] # Remove "STF"
+                                num_part = raw_id[3:]  # Remove "STF"
                                 try:
                                     existing_ids.append(int(num_part))
                                 except ValueError:
-                                    print(f"[!] Skipping record with malformed ID: {raw_id}")
-                                    
+                                    print(
+                                        f"[!] Skipping record with malformed ID: {raw_id}"
+                                    )
+
                         stored_next = data.get("next_id", 1)
-                        self.next_id = max((stored_next, max(existing_ids) if existing_ids else 0)) + 1
+                        self.next_id = (
+                            max((stored_next, max(existing_ids) if existing_ids else 0))
+                            + 1
+                        )
 
                         os.chmod(
                             self.data_file, stat.S_IRUSR | stat.S_IWUSR
@@ -68,12 +73,14 @@ class StaffManager:
     def save_data(self):
         """Saves staff data atomically. Refuses if file didn't load cleanly."""
         if self.load_failed:
-            print("[!] Refusing to save staff.json did not load cleanly. Fix or restore it first.")
+            print(
+                "[!] Refusing to save staff.json did not load cleanly. Fix or restore it first."
+            )
             return
-        
+
         data = {"staff": self.staff, "next_id": self.next_id}
         tmp = self.data_file + ".tmp"
-        
+
         # cspell: disable-next-line
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         try:
@@ -110,11 +117,11 @@ class StaffManager:
         normalized = str(value).strip()
         if not normalized:
             raise ValueError(f"{field_name} cannot be empty.")
-        
-        normalized = re.sub(r'<[^>]+>', '', normalized) # Strip HTML tags
+
+        normalized = re.sub(r"<[^>]+>", "", normalized)  # Strip HTML tags
         if not normalized:
             raise ValueError(f"{field_name} contains only HTML tags.")
-        
+
         if len(normalized) > max_length:
             raise ValueError(f"{field_name} exceeds {max_length} characters.")
         return normalized
@@ -137,7 +144,9 @@ class StaffManager:
     def add_staff(self, first_name, last_name, department, position, role, salary):
         # Generate a unique ID for the new staff member
         try:
-            first_name = self._validate_text_field(first_name, "First name", max_length=50)
+            first_name = self._validate_text_field(
+                first_name, "First name", max_length=50
+            )
             last_name = self._validate_text_field(last_name, "Last name", max_length=50)
             department = self._validate_text_field(department, "Department")
             position = self._validate_text_field(position, "Position")
@@ -158,7 +167,9 @@ class StaffManager:
             "position": position,
             "role": role,
             "salary": salary,
-            "joined_date": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S"),  # Store the date when the staff member was added 
+            "joined_date": datetime.now(UTC).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            ),  # Store the date when the staff member was added
         }
         self.staff.append(staff_member)
         print(
@@ -232,7 +243,7 @@ class StaffManager:
             if member_id.lower() == normalized_id.lower():
                 return member
         return None
-    
+
     def _get_active_only(self):
         """Filter out soft-deleted records."""
         return [m for m in self.staff if m.get("active", True)]
@@ -261,13 +272,16 @@ class StaffManager:
         if field not in self.UPDATABLE_FIELDS:  # whitelist gate
             print("[!] Invalid field. Nothing was changed.")
             return
-        
+
         if field == "role":
-            confirm = input("[!] Changing role is admin-only action. Confirm? [y/N]: ").strip().lower()
-            if confirm != 'y':
+            confirm = (
+                input("[!] Changing role is admin-only action. Confirm? [y/N]: ")
+                .strip()
+                .lower()
+            )
+            if confirm != "y":
                 print("[i] Role change cancelled.")
                 return
-                
 
         value = input(f"New value for '{field}': ").strip()
         if not value:
@@ -283,7 +297,9 @@ class StaffManager:
 
         else:
             try:
-                value = self._validate_text_field(value, field.replace("_", " ").title())
+                value = self._validate_text_field(
+                    value, field.replace("_", " ").title()
+                )
             except ValueError as exc:
                 print(f"[!] {exc} Nothing was changed.")
                 return
@@ -318,8 +334,10 @@ class StaffManager:
         target["active"] = False
         target["deleted_at"] = datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S")
         self.save_data()
-        print(f"[+] Deleted {target['first_name']} {target['last_name']} ({target['id']}).")
-        
+        print(
+            f"[+] Deleted {target['first_name']} {target['last_name']} ({target['id']})."
+        )
+
     def view_own_profile(self, staff_code):
         """Show one staff record (used by the staff dashboard)."""
         target = self._find_member(staff_code)
@@ -334,30 +352,29 @@ class StaffManager:
         print(f" Salary     : {target['salary']}")
         print(f" Joined     : {target['joined_date']}")
         print("=" * 50)
-        
-        
+
     SELF_EDITABLE_FIELDS = ("first_name", "last_name", "department", "position")
-    
+
     def edit_own_profile(self, staff_code):
         """Staff may only edit safe fields on their OWN record."""
         target = self._find_member(staff_code)
         if not target or not target.get("active", True):
             print("[!] No active staff record linked to your account.")
             return
-        
+
         print("\nEditable:", ", ".join(self.SELF_EDITABLE_FIELDS))
         field = input("which field? ").strip().lower()
-        if field not in self.SELF_EDITABLE_FIELDS:  #whitelist gate
+        if field not in self.SELF_EDITABLE_FIELDS:  # whitelist gate
             print("[1] Not allowed. Nothing changed.")
             return
-        
+
         value = input(f"New {field}: ").strip()
         try:
             value = self._validate_text_field(value, field.replace("_", " ").title())
         except ValueError as exc:
             print(f"[!] {exc} Nothing changed.")
             return
-        
+
         target[field] = value
         self.save_data()
         print(f"[+] {field.replace('_', ' ').title()} updated.")
@@ -373,12 +390,12 @@ def run_menu(manager, auth, session):
         print("5. Delete Staff Member")
         print("6. Change Password")
         print("7. Exit")
-        
+
         choice = input("Enter your choice (1-7): ").strip()
         if choice not in ("1", "2", "3", "4", "5", "6", "7"):
             print("Invalid choice. Please try again.")
             continue
-        
+
         if choice == "1":
             first_name = input("Enter first name: ").strip()
             last_name = input("Enter last name: ").strip()
@@ -386,57 +403,60 @@ def run_menu(manager, auth, session):
             position = input("Enter position: ").strip()
             role = input("Enter job title (e.g. Officer, Manager): ").strip()
             salary = input("Enter salary: ")
-                     
+
             # Capture the ID that will be assigned BEFORE calling add_staff, so we can check if it was actually added.
-            new_id = f"STF{manager.next_id - 1:04d}" 
-            
+            new_id = f"STF{manager.next_id - 1:04d}"
+
             manager.add_staff(first_name, last_name, department, position, role, salary)
-            
+
             # Verify the record actually exist before offering to create a login.
             # (if validation failed inside add_staff, nothing was appended.)
             added = any(m["id"] == new_id for m in manager.staff)
-            
+
             if added:
-                make_login = input("Create a login account for them? [Y/n]: ").strip().lower()
+                make_login = (
+                    input("Create a login account for them? [Y/n]: ").strip().lower()
+                )
                 if make_login != "n":
                     uname = input("Enter username for new staff login: ").strip()
                     temp_pw = get_password("Enter temporary password: ")
-                    auth.create_staff_user(new_id, uname, temp_pw)            
-            
+                    auth.create_staff_user(new_id, uname, temp_pw)
+
         elif choice == "2":
             manager.list_staff()
-            
+
         elif choice == "3":
-            search_term = input("Enter ID, name, department, position, or role to search: ").strip()
+            search_term = input(
+                "Enter ID, name, department, position, or role to search: "
+            ).strip()
             manager.search_staff(search_term)
-            
+
         elif choice == "4":
             staff_id = input("Enter Staff ID to update: ").strip()
             manager.update_staff(staff_id)
-            
+
         elif choice == "5":
             staff_id = input("Enter staff ID to delete: ").strip()
             manager.delete_staff(staff_id)
-            
+
         elif choice == "6":
             old_pw = get_password("Current password: ")
             new_pw = get_password("New password: ")
             auth.change_password(session["username"], old_pw, new_pw)
-            
-            
+
         elif choice == "7":
             print("Exiting the program. Goodbye!")
             break
-            
+
 
 # ---- Main Program Loop ----
 def main():
     try:
-        auth  = AuthManager()
+        auth = AuthManager()
     except RuntimeError as exc:
         print(f"[!] {exc}")
         return
-    
+
     # Create admin
     if auth.need_setup():
         print("=== FIRST RUN: No accounts found. Create an admin account. ====")
@@ -448,7 +468,7 @@ def main():
             password = get_password("Choose admin password: ")
             if auth.create_admin(username, password):
                 break
-    
+
     # Admin Login
     print("=== LOGIN ===")
     for attempt in range(AuthManager.MAX_ATTEMPTS):
@@ -457,13 +477,13 @@ def main():
         session = auth.login(username, password)
         if session:
             break
-        
+
     else:
         print("[!] Access denied. Exiting.")
         return
-    
+
     manager = StaffManager()
-    
+
     if session.get("must_change_pw"):
         print("\n[!] First login detected - you MUST set a new password.")
         while True:
@@ -474,6 +494,7 @@ def main():
 
     if session.get("role") == "staff":
         from dashboard import staff_dashboard
+
         staff_dashboard(manager, auth, session)
     else:
         run_menu(manager, auth, session)
