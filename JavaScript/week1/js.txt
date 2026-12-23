@@ -195,7 +195,8 @@ Every value in JavaScript has a type, which tells JavaScript what kind of thing 
 JavaScript has 8 data types:
 The 8 types in two groups.
 
-Group 1: Primitives (simple, single values)
+Group 1: Primitives (simple, single values):
+Primitives are simple, single values that can't be broken into parts.
 
 #   Type            Plain Meaning                   Example:
 
@@ -207,7 +208,7 @@ Group 1: Primitives (simple, single values)
 6.  Null            "Intentionally empty"           null 
 7.  Symbol          A one-of-a-kind label           Symbol("id")
 
-Group 2: Object ( a container for many values)
+Group 2: Object (a container for many values)
 
 # Type              Plain meaning                   Example
 
@@ -231,3 +232,42 @@ STRING: (text)
             const name = "Ada";
             const phone = "08012345678";        // text, not a number
             const age = "21";                   // text that looks like a number
+        
+    #   You never do maths on a phone number, and numbers drop the leading 0. Text keeps it.
+
+    Three ways to write a string:
+    const a = "double quotes";
+    const b = 'single quotes';
+    const c = `backticks`;
+
+    All three make strings. Double and single quotes behave the same, so pick one and stay with it. Backticks do extra tricks,
+
+    Quotes inside text:
+    If your text contains a quote, use a different quote on the outside:
+
+    console.log("It's a nice day");     // ok: apostrophe inside double quotes
+    console.log('She said "hello"');    // ok: double quotes inside single quotes
+    console.log('It\'s a nice day');    // or put \ before the quote (an "escape")
+
+    special characters with \
+
+    \n:         A new line 
+    \t:         A tab space
+    \\:         One real backslash
+
+
+    Length and positions
+    Every character in a string has a position number called an index, and counting starts at 0:
+
+        A  d  a  _  L  o  v  e  l  a  c  e
+        0  1  2  3  4  5  6  7  8  9  10  11
+        (_ stands for the space)
+
+
+        const name = "Ada Lovelace";
+        console.log(name.length);                   // 12 (how many characters, spaces included)
+        
+
+
+
+
